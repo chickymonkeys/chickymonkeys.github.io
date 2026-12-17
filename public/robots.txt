@@ -15,8 +15,51 @@
 #                        which is blocked below.
 #   facebookexternalhit  builds link previews when the site is shared on
 #                        Facebook and Messenger.
+#
+# Crawlers that are allowed in (search engines and anything not named below)
+# also get usage preferences in two vocabularies, both saying no to AI use:
+#   Content-Usage   IETF AI Preferences (AIPREF): draft-ietf-aipref-vocab-09
+#                   and draft-ietf-aipref-attach-05. Internet-Drafts, not yet
+#                   RFCs; labels are case-sensitive and have changed between
+#                   revisions, so check them against the published RFC.
+#                   Search is left unset on purpose: allowing search is said
+#                   by "Allow: /", not by a usage preference.
+#   Content-Signal  Cloudflare's Content Signals Policy (CC0), with its policy
+#                   text quoted verbatim below.
+# Site-wide TDM rights reservation (W3C TDMRep): /.well-known/tdmrep.json.
+
+# As a condition of accessing this website, you agree to
+# abide by the following content signals:
+
+# (a)  If a content-signal = yes, you may collect content
+# for the corresponding use.
+# (b)  If a content-signal = no, you may not collect content
+# for the corresponding use.
+# (c)  If the website operator does not include a content
+# signal for a corresponding use, the website operator
+# neither grants nor restricts permission via content signal
+# with respect to the corresponding use.
+
+# The content signals and their meanings are:
+
+# search: building a search index and providing search
+# results (e.g., returning hyperlinks and short excerpts
+# from your website's contents).  Search does not include
+# providing AI-generated search summaries.
+# ai-input: inputting content into one or more AI models
+# (e.g., retrieval augmented generation, grounding, or other
+# real-time taking of content for generative AI search
+# answers).
+# ai-train: training or fine-tuning AI models.
+
+# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS
+# RESERVATIONS OF RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN
+# UNION DIRECTIVE 2019/790 ON COPYRIGHT AND RELATED RIGHTS
+# IN THE DIGITAL SINGLE MARKET.
 
 User-agent: *
+Content-Usage: train-ai=n, ai-use=n
+Content-Signal: search=yes, ai-train=no, ai-input=no
 Allow: /
 
 User-agent: __usage_ai-training
