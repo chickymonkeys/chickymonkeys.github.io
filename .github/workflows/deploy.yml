@@ -22,7 +22,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
 
       - run: bun ci
@@ -31,9 +31,14 @@ jobs:
           NITRO_PRESET: github_pages
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./.output/public
+          # Since v4 the action leaves out files and folders whose name starts
+          # with a dot. This site serves /.well-known/tdmrep.json (its TDM
+          # rights reservation), so hidden files must be kept. .git and
+          # .github are still left out.
+          include-hidden-files: true
 
   # Deployment job
   deploy:
